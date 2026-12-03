@@ -1,10 +1,15 @@
 {
   "name": "crud",
   "scripts": {
-    "dev": "bun run --hot src/index.ts"
+    "dev": "bun run --hot src/index.ts",
+    "css:watch": "bunx @tailwindcss/cli@latest -i ./public/css/global.css -o ./public/css/output.css --watch",
+    "css:build": "bunx @tailwindcss/cli@latest -i ./public/css/global.css -o ./public/css/output.css --minify"
   },
   "dependencies": {
-    "hono": "^4.13.13"
+    "@hono/bun": "^1.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "hono": "^4.13.13",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/bun": "latest"
