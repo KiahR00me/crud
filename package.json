@@ -1,7 +1,7 @@
 {
   "name": "crud",
   "scripts": {
-    "dev": "bun run --hot src/index.ts",
+    "dev": "bun run --hot src/index.tsx",
     "css:watch": "bunx @tailwindcss/cli@latest -i ./public/css/global.css -o ./public/css/output.css --watch",
     "css:build": "bunx @tailwindcss/cli@latest -i ./public/css/global.css -o ./public/css/output.css --minify"
   },
