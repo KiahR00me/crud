@@ -14,13 +14,14 @@ export const Signup: FC<SignupProps> = ({ error }) => (
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Sign up</title>
       <link rel="stylesheet" href="/public/css/output.css" />
+      <script src="/public/js/signup.js" defer></script>
     </head>
     <body class="min-h-screen flex items-center justify-center p-4">
       <main class="w-full max-w-sm bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
         <h1 class="text-2xl font-bold mb-1">Create an account</h1>
         <p class="text-sm text-slate-500 mb-6">Sign up to get started</p>
 
-        <form action="/auth/signup" method="post" class="flex flex-col gap-4">
+        <form id="signup-form" action="/api/auth/signup" method="post" class="flex flex-col gap-4">
           <div class="flex flex-col gap-1.5">
             <label for="email" class="text-sm font-medium">
               Email address
@@ -71,7 +72,7 @@ export const Signup: FC<SignupProps> = ({ error }) => (
           </button>
 
           {error && (
-            <div class="px-3.5 py-2.5 rounded-lg bg-red-50 text-red-600 text-sm animate-fade-out">
+            <div class="error-message px-3.5 py-2.5 rounded-lg bg-red-50 text-red-600 text-sm overflow-hidden animate-fade-out">
               {error}
             </div>
           )}
@@ -79,7 +80,7 @@ export const Signup: FC<SignupProps> = ({ error }) => (
 
         <p class="mt-6 text-center text-sm text-slate-500">
           Already have an account?{" "}
-          <a href="/" class="text-blue-600 hover:underline">
+          <a href="/login" class="text-blue-600 hover:underline">
             Login
           </a>
         </p>

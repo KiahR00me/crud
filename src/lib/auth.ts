@@ -7,11 +7,18 @@ export const cookieOptions = {
   maxAge: 60 * 60 * 24,
 } as const;
 
-// email -> hashed password (resets when the server restarts)
 export const users = new Map<string, string>();
+export const tokens = new Map<string, string>();
+
+export function createToken(email: string) {
+  const token = crypto.randomUUID();
+  tokens.set(token, email);
+  return token;
+}
 
 export type AppEnv = {
   Variables: {
     username: string;
+    token: string;
   };
 };

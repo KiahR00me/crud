@@ -2,11 +2,24 @@
 @source "../../src";
 
 @theme {
-  --animate-fade-out: fade-out 0.5s ease 3s forwards;
+  --animate-fade-out: fade-out 0.8s ease 3s forwards;
 
   @keyframes fade-out {
-    to {
+    0% {
+      opacity: 1;
+      max-height: 4rem;
+    }
+    60% {
       opacity: 0;
+      max-height: 4rem;
+      padding-block: 0.625rem;
+      margin-top: 0;
+    }
+    100% {
+      opacity: 0;
+      max-height: 0;
+      padding-block: 0;
+      margin-top: -1rem;
       visibility: hidden;
     }
   }

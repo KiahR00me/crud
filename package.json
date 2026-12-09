@@ -1,9 +1,9 @@
 {
   "name": "crud",
   "scripts": {
-    "dev": "bun run --hot src/index.tsx",
-    "css:watch": "bunx @tailwindcss/cli@latest -i ./public/css/global.css -o ./public/css/output.css --watch",
-    "css:build": "bunx @tailwindcss/cli@latest -i ./public/css/global.css -o ./public/css/output.css --minify"
+    "dev": "bun --hot src/index.tsx",
+    "dev:css": "bunx @tailwindcss/cli -i ./public/css/global.css -o ./public/css/output.css --watch",
+    "dev:js": "bun build ./src/client/login.ts ./src/client/signup.ts ./src/client/dashboard.ts ./src/client/showError.ts --outdir ./public/js --watch"
   },
   "dependencies": {
     "@hono/bun": "^1.0.1",

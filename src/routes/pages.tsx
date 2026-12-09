@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { Home } from "../views/public/home";
 import { Login } from "../views/public/login";
 import { Signup } from "../views/public/signup";
+import { Dashboard } from "../views/private/dashboard";
 
 const pages = new Hono();
 
@@ -29,6 +30,10 @@ pages.get("/signup", (c) => {
           ? "Please fill in all fields"
           : undefined;
   return c.html("<!DOCTYPE html>" + <Signup error={error} />);
+});
+
+pages.get("/dashboard", (c) => {
+  return c.html("<!DOCTYPE html>" + <Dashboard />);
 });
 
 export default pages;
