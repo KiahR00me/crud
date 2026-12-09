@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@source "../../src";
+@import 'tailwindcss';
+@source '../../src';
 
 @theme {
   --animate-fade-out: fade-out 0.8s ease 3s forwards;

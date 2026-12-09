@@ -1,11 +1,11 @@
-import type { FC } from "hono/jsx";
+import type { FC } from 'hono/jsx';
 
 type LoginProps = {
   error?: string;
 };
 
 const input =
-  "px-3.5 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
+  'px-3.5 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100';
 
 export const Login: FC<LoginProps> = ({ error }) => (
   <html lang="en">
@@ -14,14 +14,17 @@ export const Login: FC<LoginProps> = ({ error }) => (
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Sign in</title>
       <link rel="stylesheet" href="/public/css/output.css" />
-      <script src="/public/js/login.js" defer></script>
     </head>
-    <body class="min-h-screen flex items-center justify-center p-4">
-      <main class="w-full max-w-sm bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
-        <h1 class="text-2xl font-bold mb-1">Welcome back</h1>
-        <p class="text-sm text-slate-500 mb-6">Sign in to your account</p>
+    <body class="flex min-h-screen items-center justify-center p-4">
+      <main class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 class="mb-1 text-2xl font-bold">Welcome back</h1>
+        <p class="mb-6 text-sm text-slate-500">Sign in to your account</p>
 
-        <form id="login-form" action="/api/auth/login" method="post" class="flex flex-col gap-4">
+        <form
+          action="/auth/login"
+          method="post"
+          class="flex flex-col gap-4"
+        >
           <div class="flex flex-col gap-1.5">
             <label for="email" class="text-sm font-medium">
               Email address
@@ -60,20 +63,20 @@ export const Login: FC<LoginProps> = ({ error }) => (
 
           <button
             type="submit"
-            class="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold cursor-pointer hover:bg-blue-700"
+            class="w-full cursor-pointer rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
             Login
           </button>
 
           {error && (
-            <div class="error-message px-3.5 py-2.5 rounded-lg bg-red-50 text-red-600 text-sm overflow-hidden animate-fade-out">
+            <div class="error-message animate-fade-out overflow-hidden rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-600">
               {error}
             </div>
           )}
         </form>
 
         <p class="mt-6 text-center text-sm text-slate-500">
-          Don't have an account? Don't have an account?{" "}
+          Don't have an account? Don't have an account?{' '}
           <a href="/signup" class="text-blue-600 hover:underline">
             Sign up
           </a>

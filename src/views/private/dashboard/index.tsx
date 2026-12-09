@@ -1,16 +1,21 @@
-import type { FC } from "hono/jsx";
+import type { FC } from 'hono/jsx';
+import type { SessionUser } from '../../../lib/auth';
 
 const navLink =
-  "px-3 py-2.5 rounded-lg text-[0.95rem] font-medium text-slate-500 hover:bg-blue-50 hover:text-blue-600";
+  'px-3 py-2.5 rounded-lg text-[0.95rem] font-medium text-slate-500 hover:bg-blue-50 hover:text-blue-600';
 const navActive =
-  "px-3 py-2.5 rounded-lg text-[0.95rem] font-medium bg-blue-50 text-blue-600";
-const card = "bg-white border border-slate-200 rounded-xl p-[18px]";
+  'px-3 py-2.5 rounded-lg text-[0.95rem] font-medium bg-blue-50 text-blue-600';
+const card = 'bg-white border border-slate-200 rounded-xl p-[18px]';
 const th =
-  "text-left p-3 border-b border-slate-200 text-slate-500 font-semibold text-[0.82rem] uppercase tracking-wide";
-const td = "text-left p-3 border-b border-slate-200";
-const badge = "inline-block px-2.5 py-1 rounded-full text-xs font-semibold";
+  'text-left p-3 border-b border-slate-200 text-slate-500 font-semibold text-[0.82rem] uppercase tracking-wide';
+const td = 'text-left p-3 border-b border-slate-200';
+const badge = 'inline-block px-2.5 py-1 rounded-full text-xs font-semibold';
 
-export const Dashboard: FC = () => (
+type DashboardProps = {
+  user: SessionUser;
+};
+
+export const Dashboard: FC<DashboardProps> = ({ user }) => (
   <html lang="en">
     <head>
       <meta charset="UTF-8" />
@@ -19,10 +24,10 @@ export const Dashboard: FC = () => (
       <link rel="stylesheet" href="/public/css/output.css" />
       <script src="/public/js/dashboard.js" defer></script>
     </head>
-    <body class="flex min-h-screen max-md:flex-col invisible">
-      <aside class="w-60 bg-white border-r border-slate-200 p-5 flex flex-col gap-6 max-md:w-full max-md:border-r-0 max-md:border-b">
-        <div class="text-lg font-bold flex items-center gap-2.5">
-          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+    <body class="flex min-h-screen max-md:flex-col">
+      <aside class="flex w-60 flex-col gap-6 border-r border-slate-200 bg-white p-5 max-md:w-full max-md:border-r-0 max-md:border-b">
+        <div class="flex items-center gap-2.5 text-lg font-bold">
+          <span class="h-3 w-3 rounded-full bg-blue-600"></span>
           <span>Overview</span>
         </div>
         <nav class="flex flex-col gap-1.5">
@@ -41,44 +46,49 @@ export const Dashboard: FC = () => (
         </nav>
       </aside>
 
-      <div class="flex-1 flex flex-col">
-        <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between gap-4">
+      <div class="flex flex-1 flex-col">
+        <header class="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-6">
           <input
             type="search"
             placeholder="Search items..."
-            class="px-3.5 py-2 border border-slate-200 rounded-lg w-[260px] max-w-full text-sm"
+            class="w-[260px] max-w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm"
           />
           <div class="flex items-center gap-4">
-            <div id="username" class="text-sm font-semibold text-slate-500"></div>
-            <button
-              id="logout-btn"
-              type="button"
-              class="px-3 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-500 text-sm cursor-pointer hover:bg-blue-50 hover:text-blue-600"
+            <div
+              class="text-sm font-semibold text-slate-500"
             >
-              Logout
-            </button>
+              {user.name} <span class="text-slate-400 font-normal">({user.role})</span>
+            </div>
+            <form action="/auth/logout" method="post">
+              <button
+                type="submit"
+                class="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-500 hover:bg-blue-50 hover:text-blue-600"
+              >
+                Logout
+              </button>
+            </form>
           </div>
         </header>
 
-        <main class="p-6 flex flex-col gap-6">
+        <main class="flex flex-col gap-6 p-6">
           <section class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
             <div class={card}>
-              <div class="text-sm text-slate-500 mb-2">Total Revenue</div>
-              <div class="text-2xl font-bold mb-1.5">$24,800</div>
+              <div class="mb-2 text-sm text-slate-500">Total Revenue</div>
+              <div class="mb-1.5 text-2xl font-bold">$24,800</div>
               <div class="text-[0.82rem] font-semibold text-green-600">
                 +12.4% from last month
               </div>
             </div>
             <div class={card}>
-              <div class="text-sm text-slate-500 mb-2">Active Users</div>
-              <div class="text-2xl font-bold mb-1.5">1,420</div>
+              <div class="mb-2 text-sm text-slate-500">Active Users</div>
+              <div class="mb-1.5 text-2xl font-bold">1,420</div>
               <div class="text-[0.82rem] font-semibold text-green-600">
                 +8.1% from last month
               </div>
             </div>
             <div class={card}>
-              <div class="text-sm text-slate-500 mb-2">Conversion Rate</div>
-              <div class="text-2xl font-bold mb-1.5">3.8%</div>
+              <div class="mb-2 text-sm text-slate-500">Conversion Rate</div>
+              <div class="mb-1.5 text-2xl font-bold">3.8%</div>
               <div class="text-[0.82rem] font-semibold text-green-600">
                 +0.5% from last month
               </div>
@@ -147,7 +157,6 @@ export const Dashboard: FC = () => (
               </table>
             </div>
           </section>
-
         </main>
       </div>
     </body>

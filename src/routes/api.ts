@@ -1,17 +1,13 @@
-import {Hono} from "hono";
-import {requireAuth} from "../middleware/auth";
-import type {AppEnv} from "../lib/auth";
+import { Hono } from 'hono';
+import { requireAuth } from '../middleware/auth';
+import type { AppEnv } from '../lib/auth';
 
 const api = new Hono<AppEnv>();
 
-api.get("/protected", requireAuth, (c) => {
-  const username = c.get("username");
-//   return c.json({ message: `Hello, ${username}! This is a protected route.` });
-return c.redirect("/dashboard");
-});
+api.use('*', requireAuth);
 
-api.get("/user", requireAuth, (c) => {
-  return c.json({ username: c.get("username") });
+api.get('/user', (c) => {
+  return c.json(c.get('user'));
 });
 
 export default api;

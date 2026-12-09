@@ -1,24 +1,20 @@
-export const COOKIE_SECRET = "my-secret-key";
+import type { roleEnum } from '../db/schema';
 
-export const cookieOptions = {
-  httpOnly: true,
-  sameSite: "Lax",
-  path: "/",
-  maxAge: 60 * 60 * 24,
-} as const;
+export type Role = (typeof roleEnum.enumValues)[number];
 
-export const users = new Map<string, string>();
-export const tokens = new Map<string, string>();
-
-export function createToken(email: string) {
-  const token = crypto.randomUUID();
-  tokens.set(token, email);
-  return token;
-}
+export type SessionUser = {
+  id: number;
+  name: string;
+  email: string;
+  role: Role;
+};
 
 export type AppEnv = {
   Variables: {
-    username: string;
-    token: string;
+    DATABASE_URL: string;
+    user: SessionUser;
   };
 };
+
+export const SESSION_COOKIE_NAME = 'session_token';
+export const SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;

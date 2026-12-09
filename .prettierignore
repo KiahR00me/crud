@@ -1,0 +1,5 @@
+node_modules
+drizzle
+public/css/output.css
+public/js
+bun.lock
