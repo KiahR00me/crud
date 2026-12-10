@@ -46,6 +46,11 @@ export const subscriptionStatusEnum = pgEnum('subscription_status', [
   'cancelled',
   'expired',
 ]);
+export const codePurposeEnum = pgEnum('code_purpose', [
+  'email_verification',
+  'password_reset',
+  'magic_link',
+]);
 
 // ---------- Shared columns ----------
 
@@ -67,6 +72,7 @@ export const users = pgTable('users', {
   email: varchar('email', { length: 255 }).notNull().unique(),
   passwordHash: text('password_hash').notNull(),
   role: roleEnum('role').notNull().default('user'),
+  twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false),
   ...timestamps,
 });
 
@@ -180,4 +186,17 @@ export const subscriptionPayments = pgTable('subscription_payments', {
   status: paymentStatusEnum('status').notNull().default('pending'),
   reference: varchar('reference', { length: 255 }).unique(),
   paidAt: timestamp('paid_at', { withTimezone: true }),
+});
+
+export const verificationCodes = pgTable('verification_codes', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  purpose: codePurposeEnum('purpose').notNull(),
+  codeHash: text('code_hash').notNull(),
+  attempts: integer('attempts').notNull().default(0),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  usedAt: timestamp('used_at', { withTimezone: true }),
+  ...timestamps,
 });

@@ -2,12 +2,13 @@ import type { FC } from 'hono/jsx';
 
 type LoginProps = {
   error?: string;
+  success?: string;
 };
 
 const input =
   'px-3.5 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100';
 
-export const Login: FC<LoginProps> = ({ error }) => (
+export const Login: FC<LoginProps> = ({ error, success }) => (
   <html lang="en">
     <head>
       <meta charset="UTF-8" />
@@ -56,7 +57,7 @@ export const Login: FC<LoginProps> = ({ error }) => (
               <input type="checkbox" name="remember" />
               Remember me
             </label>
-            <a href="#" class="text-blue-600 hover:underline">
+            <a href="/forgot-password" class="text-blue-600 hover:underline">
               Forgot password?
             </a>
           </div>
@@ -67,7 +68,11 @@ export const Login: FC<LoginProps> = ({ error }) => (
           >
             Login
           </button>
-
+          {success && (
+            <div class="success-message animate-fade-out overflow-hidden rounded-lg bg-green-50 px-3.5 py-2.5 text-sm text-green-600">
+              {success}
+            </div>
+          )}
           {error && (
             <div class="error-message animate-fade-out overflow-hidden rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-600">
               {error}
