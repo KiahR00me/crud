@@ -13,9 +13,9 @@ auth.post('/signup', async (c) => {
     .trim()
     .toLowerCase();
   const password = String(body['password'] ?? '');
-  const confirmPassword = String(body['confirmPassword'] ?? '');
+  const confirmPassword = String(body['confirm_password'] ?? '');
 
-  if (!name || !email || !password || !confirmPassword) {
+  if (!name || !email || !password) {
     return c.redirect('/signup?error=missing', 303);
   }
 
@@ -68,7 +68,7 @@ auth.post('/login', async (c) => {
     .where(eq(users.email, email))
     .limit(1);
 
-  if (!user || !(await Bun.password.verify(user.passwordHash, password))) {
+  if (!user || !(await Bun.password.verify(password, user.passwordHash))) {
     return c.redirect('/login?error=invalid', 303);
   }
 

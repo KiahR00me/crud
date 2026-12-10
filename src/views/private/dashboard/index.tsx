@@ -51,7 +51,7 @@ export const Dashboard: FC<DashboardProps> = ({ user }) => (
           <input
             type="search"
             placeholder="Search items..."
-            class="w-[260px] max-w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm"
+            class="w-65 max-w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm"
           />
           <div class="flex items-center gap-4">
             <div
