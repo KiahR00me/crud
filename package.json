@@ -4,7 +4,7 @@
     "dev": "bun --hot src/index.tsx",
     "dev:css": "bunx @tailwindcss/cli -i ./public/css/global.css -o ./public/css/output.css --watch",
     "clean:js": "rm -rf ./public/js",
-    "dev:js": "bun clean:js && bun build ./src/client/index.tsx --outdir=./public/js --watch",
+    "dev:js": "bun clean:js && bun build ./src/client/dashboard.ts ./src/client/code-input.ts --outdir ./public/js --watch",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate --config=./src/db/drizzle.config.ts",
     "db:studio": "drizzle-kit studio",

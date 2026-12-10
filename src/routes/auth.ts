@@ -83,6 +83,7 @@ auth.post('/forgot-password', async (c) => {
   const email = String(body['email'] ?? '')
     .trim()
     .toLowerCase();
+  const resend = body['resend'] === 'true';
 
   if (!email) {
     return c.redirect('/forgot-password?error=missing', 303);
@@ -105,7 +106,10 @@ auth.post('/forgot-password', async (c) => {
     }
   }
 
-  return c.redirect('/forgot-password?error=not_found', 303);
+  return c.redirect(
+    `/reset-password?email=${encodeURIComponent(email)}${resend ? '&resent=true' : ''}`,
+    303,
+  );
 });
 
 auth.post('/reset-password', async (c) => {
@@ -119,7 +123,7 @@ auth.post('/reset-password', async (c) => {
 
   const back = (error: string) =>
     c.redirect(
-      `/reset-password?error=${encodeURIComponent(email)}&error=${error}`,
+      `/reset-password?email=${encodeURIComponent(email)}&error=${error}`,
       303,
     );
 
