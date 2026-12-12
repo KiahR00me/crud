@@ -42,11 +42,14 @@ app.onError((err, c) => {
   if (c.req.path.startsWith('/api')) {
     return c.json({ error: 'Internal Server Error' }, 500);
   }
-  const detail = process.env.NODE_ENV === "production" ? undefined : err.message;
+  const detail =
+    process.env.NODE_ENV === 'production' ? undefined : err.message;
   return c.html('<!DOCTYPE html>' + <ServerError detail={detail} />, 500);
 });
 
+app.get('/health', (c) => c.text('OK'));
+
 export default {
-  port: 3000,
+  port: Number(process.env.PORT ?? 3000),
   fetch: app.fetch,
 };
