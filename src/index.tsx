@@ -29,18 +29,20 @@ app.get('/api/routes', (c) => {
 });
 
 app.notFound((c) => {
+  const err404 = new Response('Not Found', { status: 404 });
   if (c.req.path.startsWith('/api')) {
-    return c.json({ error: 'API endpoint not found' }, 404);
+    throw new HTTPException(404, { res: err404 });
   }
   return c.html('<!DOCTYPE html>' + <NotFound />, 404);
 });
 
 app.onError((err, c) => {
+  const err500 = new Response('Internal Server Error', { status: 500 });
   if (err instanceof HTTPException) {
     return err.getResponse();
   }
   if (c.req.path.startsWith('/api')) {
-    return c.json({ error: 'Internal Server Error' }, 500);
+    throw new HTTPException(500, { res: err500 });
   }
   const detail =
     process.env.NODE_ENV === 'production' ? undefined : err.message;

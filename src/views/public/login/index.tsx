@@ -21,11 +21,7 @@ export const Login: FC<LoginProps> = ({ error, success }) => (
         <h1 class="mb-1 text-2xl font-bold">Welcome back</h1>
         <p class="mb-6 text-sm text-slate-500">Sign in to your account</p>
 
-        <form
-          action="/auth/login"
-          method="post"
-          class="flex flex-col gap-4"
-        >
+        <form action="/auth/login" method="post" class="flex flex-col gap-4">
           <div class="flex flex-col gap-1.5">
             <label for="email" class="text-sm font-medium">
               Email address

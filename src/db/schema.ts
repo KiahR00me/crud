@@ -50,6 +50,7 @@ export const codePurposeEnum = pgEnum('code_purpose', [
   'email_verification',
   'password_reset',
   'magic_link',
+  'two_factor',
 ]);
 
 // ---------- Shared columns ----------
@@ -104,7 +105,7 @@ export const items = pgTable('items', {
   }),
   name: varchar('name', { length: 255 }).notNull(),
   description: text('description'),
-  quantity: integer('quantity').notNull().default(0),
+  quantity: integer('quantity').notNull().default(1),
   pricePerDay: numeric('price_per_day', { precision: 10, scale: 2 }).notNull(),
   status: itemStatusEnum('status').notNull().default('published'),
   ...timestamps,

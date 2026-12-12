@@ -5,16 +5,16 @@ WORKDIR /app
 
 FROM base AS deps
 COPY package.json bun.lock ./
-RUN bun install --production
+RUN bun install
 
-FROM base AS build
+FROM deps AS build
 COPY . .
-RUN bunx @tailwindcss/cli -i ./public/css/global.css -o ./public/css/output.css --minify \
-    && bun build ./src/client/dashboard.ts ./src/client/code-input.ts --outdir ./public/js --minify
+RUN bunx @tailwindcss/cli -i ./public/css/global.css -o ./public/css/output.css --minify
+RUN bun build ./src/client/dashboard.ts ./src/client/code-input.ts --outdir ./public/js --minify
 
 FROM base AS prod-deps
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile --production
+RUN bun install --production
 
 FROM oven/bun:1-slim AS release
 WORKDIR /app
