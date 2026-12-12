@@ -34,7 +34,7 @@ export const ResetPassword: FC<ResetPasswordProps> = ({ email, error, notice }) 
                 <Alert type="info" message={notice} />
             </div>
 
-            <form action="/auth/reset-password" method="post" class="flex flex-col gap-4">
+            <form method="post" class="flex flex-col gap-4">
                 <input type="hidden" name="email" value={email} />
 
                 <div class="flex flex-col gap-1.5">
@@ -52,7 +52,7 @@ export const ResetPassword: FC<ResetPasswordProps> = ({ email, error, notice }) 
                     <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required class={input} />
                 </div>
 
-                <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold cursor-pointer hover:bg-blue-700">
+                <button type="button" class="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold cursor-pointer hover:bg-blue-700">
                     Update password
                 </button>
 

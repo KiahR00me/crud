@@ -1,8 +1,6 @@
 # deps
 node_modules/
 
-scripts/db/
-
 .env
 .env.*
 !.env.example
